@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teach Innovations | Más que diseño. Es innovación visual</title>
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* Estilo para el contenedor del logo */
+    .logo {
+      position: absolute;
+      top: 20px;       /* Distancia desde el borde superior */
+      right: 20px;     /* Distancia desde el borde derecho */
+      z-index: 1000;   /* Asegura que esté al frente si hay otros elementos */
+    }
+
+    .logo img {
+      width: 00px;    /* Ajusta el tamaño del logo */
+      height: auto;
+    }
+    
+
+/* Estilo para el contenedor del logo */
+    .logo {
+      position: absolute;
+      top: 20px;       /* Distancia desde el borde superior */
+      right: 20px;     /* Distancia desde el borde derecho */
+      z-index: 1000;   /* Asegura que esté al frente si hay otros elementos */
+    }
+
+    .logo img {
+      width: 160px;    /* Ajusta el tamaño del logo */
+      height: auto;
+    }
+
+    /* Reset básico */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f7f9fc;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: #005bbb;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #003f7d;
+    }
+
+    /* Navegación fija */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 100;
+      padding: 1rem 2rem;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+    }
+    nav ul li a {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Header grande elegante */
+    header {
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      height: 90vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #f5f1ea;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      letter-spacing: 0.3em;
+      z-index: 1;
+      text-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    header p {
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      font-style: italic;
+      z-index: 1;
+      letter-spacing: 0.1em;
+    }
+
+    /* Hero / Presentación */
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: #fff;
+    }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #005bbb;
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+      color: #555;
+    }
+    .hero .btn-primary {
+      background-color: #005bbb;
+      color: #fff;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s;
+    }
+    .hero .btn-primary:hover {
+      background-color: #003f7d;
+      transform: translateY(-3px);
+    }
+
+    /* Slider de banners */
+    .slider {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 3rem auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+    .slide img {
+      width: 100%;
+      display: block;
+    }
+    .controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 20px;
+    }
+    .controls span {
+      cursor: pointer;
+      font-size: 2.5rem;
+      color: white;
+      background-color: rgba(0,0,0,0.5);
+      padding: 10px;
+      border-radius: 50%;
+      transition: background-color 0.3s;
+      user-select: none;
+    }
+    .controls span:hover {
+      background-color: rgba(0,0,0,0.7);
+    }
+
+    /* Servicios */
+    .servicios {
+      padding: 80px 2rem;
+      background: #fdf8f3;
+      text-align: center;
+    }
+    .servicios h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #005bbb;
+      margin-bottom: 40px;
+      letter-spacing: 0.1em;
+    }
+    .servicios-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .servicio {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 350px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .servicio:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+    .servicio h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #005bbb;
+    }
+    .servicio p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    /* Portafolio / Galería */
+    .galeria {
+      padding: 80px 2rem;
+      max-width: 1200px;
+      margin: 0 auto 5rem auto;
+    }
+    .galeria h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #005bbb;
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: 0.1em;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-bottom: 4px solid #005bbb;
+    }
+    .card-content {
+      padding: 1.5rem 2rem;
+      flex-grow: 1;
+    }
+    .card-content h3 {
+      font-family: 'Playfair Display', serif;
+      color: #003f7d;
+      font-size: 1.6rem;
+      margin-bottom: 0.7rem;
+    }
+    .card-content p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+    .card-content a {
+      display: inline-block;
+      background-color: #005bbb;
+      color: white;
+      padding: 0.6rem 1.8rem;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background-color 0.3s;
+      text-decoration: none;
+    }
+    .card-content a:hover {
+      background-color: #003f7d;
+    }
+
+    /* Testimonios */
+    .testimonios {
+      background: #fff;
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: 0 auto 5rem auto;
+      text-align: center;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    .testimonios p {
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #555;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .testimonios::before {
+      content: '“';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      position: absolute;
+      top: -30px;
+      left: 20px;
+      opacity: 0.2;
+      color: #003f7d;
+    }
+    .testimonios-footer {
+      font-weight: 600;
+      color: #005bbb;
+      font-size: 1rem;
+    }
+
+    /* Llamada a la Acción (CTA) */
+    .cta {
+      background: #005bbb;
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-bottom: 5rem;
+    }
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+    }
+    .cta p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+    }
+    .cta a {
+      background-color: #ffd600;
+      color: #333;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+    .cta a:hover {
+      background-color: #e5c100;
+      transform: translateY(-3px);
+    }
+
+    /* Contacto */
+    .contacto {
+      padding: 80px 2rem;
+      background: #fdf8f3;
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    .contacto h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #005bbb;
+      margin-bottom: 30px;
+    }
+    .contacto form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contacto input,
+    .contacto textarea {
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    .contacto button {
+      background-color: #005bbb;
+      color: #fff;
+      padding: 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s;
+    }
+    .contacto button:hover {
+      background-color: #003f7d;
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #003f7d;
+      color: #f5f1ea;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      header h1 {
+        font-size: 3rem;
+        letter-spacing: 0.2em;
+      }
+      .servicios h2, .galeria h2, .cta h2 {
+        font-size: 2.4rem;
+      }
+    }
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+      }
+      .hero h2 {
+        font-size: 2.4rem;
+      }
+      .cards {
+        gap: 1.5rem;
+      }
+      .card img {
+        height: 200px;
+      }
+      .servicio {
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+      }
+      .cta h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Logo -->
+  <div class="logo">
+    <img src="Banners/Logo.png" alt="Mi Logo">
+  </div>
+
+  <!-- Navegación -->
+  <nav>
+    <ul>
+      <li><a href="#header">Home</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#galeria">Portafolio</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header principal -->
+  <header id="header">
+    <h1>Teach Innovations</h1>
+    <p>Más que diseño. Es innovación visual</p>
+  </header>
+
+  <!-- Hero / Introducción inicial -->
+  <section class="hero">
+    <h2>Diseño que Marca la Diferencia</h2>
+    <p>Transformamos ideas en imágenes memorables. Creamos logos únicos, banners impactantes y una identidad visual que destaca.</p>
+    <button class="btn-primary" onclick="document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });">Comienza tu proyecto</button>
+  </section>
+
+  <!-- Slider de banners -->
+  <section class="slider">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <img src="Banners/1200x700/Obtenga una oferta especial de.png" alt="Banner Promocional 1">
+      </div>
+      <div class="slide">
+        <img src="Banners/1200x700/Puedne tus ideas cambiar al mundo.png" alt="Banner Promocional 2">
+      </div>
+      <div class="slide">
+        <img src="Banners/1200x700/Microfono.png" alt="Banner Promocional 3">
+      </div>
+    </div>
+    <div class="controls">
+      <span id="prev">&#10094;</span>
+      <span id="next">&#10095;</span>
+    </div>
+  </section>
+
+  <!-- Servicios ofrecidos -->
+  <section id="servicios" class="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="servicios-grid">
+      <div class="servicio">
+        <h3>Diseño de Logos</h3>
+        <p>Creación de logos modernos, memorables, que reflejan la esencia de tu marca.</p>
+      </div>
+      <div class="servicio">
+        <h3>Banners Profesionales</h3>
+        <p>Banners digitales y físicos, publicidad visual que capta atención.</p>
+      </div>
+      <div class="servicio">
+        <h3>Identidad Visual Completa</h3>
+        <p>Paleta de colores, tipografía y estilo visual coherente para todos tus materiales.</p>
+      </div>
+      <div class="servicio">
+        <h3>Material Publicitario</h3>
+        <p>Flyers, posters, anuncios para redes sociales, adaptados a tu imagen de marca.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portafolio / Galería -->
+  <section id="galeria" class="galeria">
+    <h2>Portafolio</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="Banners/Logo.png" alt="Logo 1">
+        <div class="card-content">
+          <h3>Logo Minimalista</h3>
+          <p>Diseño limpio y profesional, ideal para startups.</p>
+          <a href="#">Ver Más</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Banners/TECH INNOVATIONS.png" alt="Banner 1">
+        <div class="card-content">
+          <h3>Banner Promocional</h3>
+          <p>Banner para redes sociales con estilo vibrante.</p>
+          <a href="#">Ver Más</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Banners/¡Te estamos buscando!.png" alt="Banner2">
+        <div class="card-content">
+          <h3>Logo Corporativo</h3>
+          <p>Un ejemplo de nuestros diseños</p>
+          <a href="#">Ver Más</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Banners/Diseño sin título (2).png" alt="Banner 3">
+        <div class="card-content">
+          <h3>Banner Físico</h3>
+          <p>Banner impreso para eventos, stands, ferias.</p>
+          <a href="#">Ver Más</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section id="testimonios" class="testimonios">
+    <p>"Teach Innovations hizo que mi marca saltara a otro nivel. Excelente creatividad, atención personalizada y resultados visibles."</p>
+    <div class="testimonios-footer">
+      — Cliente Feliz
+    </div>
+  </section>
+
+  <!-- Llamada a la Acción -->
+  <section class="cta">
+    <h2>¿Listo para crear algo extraordinario?</h2>
+    <p>Pongámonos en marcha. Háblanos de tu idea y la convertiremos en una imagen poderosa.</p>
+    <a href="#contacto">Cotiza Ahora</a>
+  </section>
+
+  <!-- Formulario de contacto -->
+  <section id="contacto" class="contacto">
+    <h2>Contáctanos</h2>
+    <form>
+      <input type="text" placeholder="Tu nombre" required>
+      <input type="email" placeholder="Tu correo electrónico" required>
+      <textarea placeholder="Cuéntanos qué necesitas" required></textarea>
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Studio Digital. Todos los derechos reservados.</p>
+    <p>Diseño de logos, banners & identidad visual con pasión.</p>
+  </footer>
+
+  <script>
+    // Slider funcionalidad
+    const slides = document.getElementById('slides');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let currentIndex = 0;
+
+    function updateSlide() {
+      const total = slides.children.length;
+      slides.style.transform = `translateX(${-currentIndex * 100}%)`;
+    }
+
+    prev.addEventListener('click', () => {
+      currentIndex = (currentIndex === 0) ? slides.children.length - 1 : currentIndex - 1;
+      updateSlide();
+    });
+
+    next.addEventListener('click', () => {
+      currentIndex = (currentIndex === slides.children.length - 1) ? 0 : currentIndex + 1;
+      updateSlide();
+    });
+
+    // Auto slide cada 5 segundos
+    setInterval(() => {
+      currentIndex = (currentIndex === slides.children.length - 1) ? 0 : currentIndex + 1;
+      updateSlide();
+    }, 5000);
+  </script>
+
+</body>
+</html>
+baners
